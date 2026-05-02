@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    text-align: center;
+    color: #333;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    margin-top: 20vh;
+    padding: 20px;
+}
+
+h2 {
+    color: #e60039;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="ehsaas.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+    <h2>💌 Letter for her</h2>
+    <p id="letterText"></p>
+</div>
+
+<script>
+let name = localStorage.getItem("username");
+
+let message = `
+
+Aslam U Alikum ${name}
+ap sa ak zaroori bat krni thi pura read kria ga letter 8 class ki bat ha mana ap ko dekha to ap mujha achi lagi to phir mana khuzaima ko bola ka amsal sa is ka name pta kr ka bta tba 
+khuzaima or amsal ka relation tha tab mujha ya bhi pta chala ka ap or anus bhi ak dusra sa bat krta ho phir mana bola ka fida nahi ha jb ap dono ka apas ma relation ha to bech ma nahi 
+ana chahia phir abhi kuch time phela anus sa bat hui thi to us na btaya ka ap or us ka relation khatem ho gia to btana ka maqsad ya tha ka ap mujha achi lagti ho or ap ko mara bara ma
+malumat lani ha to ap khuzaima sa pta kr sakti ho wo bohat purana dost ha 2 class sa sath prta tha na ma koi nasha krta hu or na koi galat kaam krta hu shukria !
+Wait for reply ?
+
+`;
+
+document.getElementById("letterText").innerText = message;
+
+// hearts
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>

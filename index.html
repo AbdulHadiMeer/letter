@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Entry 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 320px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h3>🔒 Secret Access</h3>
+
+    <input type="password" id="pass" placeholder="Password"><br>
+    <input type="text" id="name" placeholder="Your Name"><br>
+
+    <button onclick="goNext()">Enter 💌</button>
+</div>
+
+<script>
+function goNext() {
+    let pass = document.getElementById("pass").value;
+    let name = document.getElementById("name").value;
+
+    if(pass !== "love123") {
+        alert("Wrong Password 😢");
+        return;
+    }
+
+    if(name === "") {
+        alert("Enter name ❤️");
+        return;
+    }
+
+    // save data
+    localStorage.setItem("username", name);
+
+    // go to next page
+    window.location.href = "letter.html";
+}
+</script>
+
+</body>
+</html>
